@@ -64,7 +64,7 @@
         "输出事件统计摘要：鼠标移动次数、点击次数、键盘输入次数"
       ],
       "priority": 4,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
