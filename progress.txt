@@ -1,0 +1,35 @@
+# Better Ralph Progress
+
+## Codebase Patterns
+- Windows 平台 Python 项目，使用 pynput+Pillow+pywin32 技术栈
+- 主入口为 main.py，核心模块在 src/ 目录下
+- Python 3.x，无需异步框架
+
+---
+
+## 2026-03-03 01:33 - US-001
+- 创建项目骨架：requirements.txt、src/、output/、README.md、.gitignore
+- Files changed: requirements.txt, src/__init__.py, output/.gitkeep, README.md, .gitignore, prd.json
+- **Learnings for future iterations:**
+  - pynput 用于监听鼠标/键盘事件
+  - Pillow 用于截图和图像注释
+  - pywin32 用于 Windows 原生截图 API
+---
+
+## 2026-03-03 01:34 - US-002
+- 实现 Recorder 类，支持截图、鼠标/键盘事件监听
+- Files changed: src/recorder.py, prd.json
+- **Learnings for future iterations:**
+  - PIL.ImageGrab.grab() 仅在 Windows 可用
+  - pynput Listener 在 start() 后台线程运行，需调用 stop() 停止
+  - 事件时间戳使用相对秒数（time.time() - start_time）
+---
+
+## 2026-03-03 01:36 - US-003
+- 实现 Visualizer 类，将鼠标轨迹/点击/键盘输入叠加到截图
+- Files changed: src/visualizer.py, prd.json
+- **Learnings for future iterations:**
+  - Pillow 的半透明叠加需要 Image.composite + 透明度蒙版
+  - ImageDraw.ellipse() 参数是 [(x0,y0),(x1,y1)] 边界框
+  - 字体 fallback: PIL.ImageFont.load_default(size=N) (Pillow >= 10.0)
+---

@@ -15,7 +15,7 @@
         "存在 .gitignore，忽略 output/、__pycache__、*.pyc、.venv/"
       ],
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
@@ -32,7 +32,7 @@
         "事件以字典列表格式存储，包含 type、timestamp、data 字段"
       ],
       "priority": 2,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
@@ -48,7 +48,7 @@
         "图像中左上角显示录制开始时间和总持续时长"
       ],
       "priority": 3,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
