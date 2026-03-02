@@ -33,3 +33,11 @@
   - ImageDraw.ellipse() 参数是 [(x0,y0),(x1,y1)] 边界框
   - 字体 fallback: PIL.ImageFont.load_default(size=N) (Pillow >= 10.0)
 ---
+
+## 2026-03-03 01:37 - US-004
+- 实现 main.py 命令行入口，支持单次录制流程
+- Files changed: main.py, prd.json
+- **Learnings for future iterations:**
+  - 使用 input() 等待用户 Enter 操作
+  - session JSON 与注释图同时输出，方便后续大模型调用
+---
