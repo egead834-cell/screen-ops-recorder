@@ -41,3 +41,11 @@
   - 使用 input() 等待用户 Enter 操作
   - session JSON 与注释图同时输出，方便后续大模型调用
 ---
+
+## 2026-03-03 01:39 - US-005
+- 为 main.py 添加 --multi 多段录制模式，每段独立生成注释图和 session JSON
+- Files changed: main.py, prd.json
+- **Learnings for future iterations:**
+  - argparse 处理 --multi 标志
+  - 多段模式退出后生成汇总文件，方便批量传给大模型
+---

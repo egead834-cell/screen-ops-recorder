@@ -80,7 +80,7 @@
         "输出一个 output/session_<timestamp>.txt 文件，按段落顺序列出所有注释图路径"
       ],
       "priority": 5,
-      "passes": false,
+      "passes": true,
       "notes": ""
     }
   ]
