@@ -1,0 +1,87 @@
+{
+  "project": "ScreenOpsRecorder",
+  "branchName": "ralph/screen-ops-recorder",
+  "description": "一个 Windows 桌面工具：开启后截取屏幕截图，同步记录鼠标移动/点击和键盘输入事件，关闭后将所有事件以时间轴注释叠加到原始截图上，生成一张可供多模态大模型理解操作过程的可视化图像。",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "项目初始化与依赖配置",
+      "description": "作为开发者，我希望项目有完整的目录结构、依赖清单和 README，以便可以快速上手运行。",
+      "acceptanceCriteria": [
+        "存在 requirements.txt，包含 pynput、Pillow、pywin32（用于 Windows 截图）",
+        "存在 src/ 目录作为主代码目录",
+        "存在 output/ 目录（用于存放生成的图像）",
+        "存在 README.md，说明项目用途、安装步骤、使用方式",
+        "存在 .gitignore，忽略 output/、__pycache__、*.pyc、.venv/"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "录制会话核心模块",
+      "description": "作为用户，我希望启动录制时自动截取当前屏幕，并开始监听鼠标和键盘事件，直到我停止录制。",
+      "acceptanceCriteria": [
+        "src/recorder.py 实现 Recorder 类，包含 start() 和 stop() 方法",
+        "start() 调用时：截取全屏截图保存到 output/<timestamp>_base.png",
+        "start() 后开始用 pynput 监听鼠标移动事件（记录坐标和时间戳）",
+        "start() 后开始监听鼠标点击事件（记录坐标、按键类型、时间戳）",
+        "start() 后开始监听键盘按键事件（记录按键名称和时间戳）",
+        "stop() 调用时停止所有监听，返回收集到的事件列表",
+        "事件以字典列表格式存储，包含 type、timestamp、data 字段"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "事件可视化叠加到截图",
+      "description": "作为用户，我希望录制结束后，所有操作事件被叠加到原始截图上，生成一张注释图。",
+      "acceptanceCriteria": [
+        "src/visualizer.py 实现 Visualizer 类，接受基础截图路径和事件列表",
+        "鼠标移动轨迹：用蓝色折线连接所有移动坐标点，不超过 500 个点时全量绘制，超过时均匀采样",
+        "鼠标点击事件：在点击位置绘制红色圆圈（半径 12px），圆圈内标注左键 L / 右键 R",
+        "键盘输入事件：在图像右上角添加半透明黑色面板，按时间顺序列出所有按键（格式：+0.5s [Enter]）",
+        "生成的注释图保存为 output/<timestamp>_annotated.png",
+        "图像中左上角显示录制开始时间和总持续时长"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "命令行入口与交互式控制",
+      "description": "作为用户，我希望通过命令行启动和停止录制，操作简单直观。",
+      "acceptanceCriteria": [
+        "存在 main.py 作为入口文件",
+        "运行 python main.py 后输出提示：'按 Enter 开始录制...'",
+        "按 Enter 后开始录制，输出：'录制中... 再次按 Enter 停止。'",
+        "再次按 Enter 后停止录制，开始生成注释图",
+        "生成完毕后输出注释图的完整路径",
+        "输出事件统计摘要：鼠标移动次数、点击次数、键盘输入次数"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "多段录制分段导出",
+      "description": "作为用户，我希望可以连续进行多段录制，每段生成独立的注释图，方便按步骤分段提交给大模型。",
+      "acceptanceCriteria": [
+        "main.py 支持 --multi 参数启动多段录制模式",
+        "在多段模式下，每次按 Enter 开始新段录制，再次按 Enter 结束本段并自动生成注释图",
+        "输入 q 然后 Enter 退出多段录制模式",
+        "每段输出文件命名为 output/<timestamp>_seg<N>_annotated.png（N 从 1 开始）",
+        "退出时输出所有生成的图片路径列表",
+        "输出一个 output/session_<timestamp>.txt 文件，按段落顺序列出所有注释图路径"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
