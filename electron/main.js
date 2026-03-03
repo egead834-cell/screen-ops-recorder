@@ -193,12 +193,22 @@ let tray = null;
 
 function buildTrayIcon() {
   const { nativeImage } = require('electron');
-  // 16×16 simple dot icon encoded as a data URL (red circle)
-  const iconDataUrl =
-    'data:image/png;base64,' +
-    'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAASElEQVQ4jWNgGAWkAkYGBob/DAwM/6mhhIGBgYGJmpoZGBh' +
-    'YmJiY/lNTAwMDAwMTExP/NTU1/zU0NPwnpplRQBgYYAMAAGQACKFc3IIAAAAASUVORK5CYII=';
-  return nativeImage.createFromDataURL(iconDataUrl);
+  // Generate 16x16 BGRA buffer: dark-red filled circle
+  const W = 16, H = 16;
+  const buf = Buffer.alloc(W * H * 4, 0);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const cx = x - 7.5, cy = y - 7.5;
+      if (cx * cx + cy * cy <= 7 * 7) {
+        const i = (y * W + x) * 4;
+        buf[i]   = 50;   // B
+        buf[i+1] = 50;   // G
+        buf[i+2] = 200;  // R
+        buf[i+3] = 255;  // A
+      }
+    }
+  }
+  return nativeImage.createFromBitmap(buf, { width: W, height: H, scaleFactor: 1 });
 }
 
 function updateTrayMenu() {
