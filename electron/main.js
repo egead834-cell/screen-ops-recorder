@@ -177,10 +177,7 @@ function registerGlobalShortcuts() {
   const stopKey  = config.shortcutStop  || 'Ctrl+Shift+S';
 
   globalShortcut.register(startKey, () => {
-    if (recordingState === 'idle') {
-      startPython();
-      if (mainWindow) mainWindow.webContents.send('recording-started', {});
-    }
+    if (recordingState === 'idle') startPython();
   });
 
   globalShortcut.register(stopKey, () => {
