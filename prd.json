@@ -15,7 +15,7 @@
         "npm start 可以启动 Electron 窗口不报错"
       ],
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {

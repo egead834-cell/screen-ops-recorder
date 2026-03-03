@@ -49,3 +49,12 @@
   - argparse 处理 --multi 标志
   - 多段模式退出后生成汇总文件，方便批量传给大模型
 ---
+
+## 2026-03-03 - Electron US-001
+- 创建 Electron 项目骨架：electron/package.json, electron/main.js, electron/preload.js, electron/renderer/index.html
+- Files changed: electron/package.json, electron/main.js, electron/preload.js, electron/renderer/index.html
+- **Learnings for future iterations:**
+  - contextBridge 用于安全暴露 ipcRenderer 给渲染进程
+  - 使用 contextIsolation: true + nodeIntegration: false 最佳安全实践
+  - package.json scripts.start = "electron ." 即可 npm start 启动
+---
