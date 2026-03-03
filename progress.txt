@@ -50,6 +50,15 @@
   - 多段模式退出后生成汇总文件，方便批量传给大模型
 ---
 
+## 2026-03-03 - Electron US-006
+- main.js: createTray() 用 nativeImage.createFromBitmap 生成 16x16 BGRA 红点图标；updateTrayMenu() 构建含显示窗口/开始录制/停止录制/退出的右键菜单；window.on('close') 拦截最小化到托盘；double-click 恢复窗口；录制开始/结束时均调用 updateTrayMenu() 保持菜单状态同步
+- Files changed: electron/main.js
+- **Learnings for future iterations:**
+  - nativeImage.createFromBitmap(buf, {width, height}) 接受 BGRA 格式 Buffer 直接创建图标
+  - mainWindow.on('close', e => e.preventDefault()) + app.quitting 标志实现关闭=最小化到托盘
+  - Tray 菜单 enabled 字段实现开始/停止录制菜单项的动态禁用
+---
+
 ## 2026-03-03 - Electron US-005
 - main.js: registerGlobalShortcuts() 用 globalShortcut.register 注册 Ctrl+Shift+R/S；will-quit 事件中 unregisterAll()
 - renderer.js: setupShortcutCapture() 监听 keydown 捕获组合键字符串到输入框

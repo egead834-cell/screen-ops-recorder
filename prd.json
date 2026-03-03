@@ -89,7 +89,7 @@
         "双击托盘图标恢复窗口"
       ],
       "priority": 6,
-      "passes": false,
+      "passes": true,
       "notes": ""
     }
   ]
