@@ -1,0 +1,25 @@
+{
+  "name": "screen-ops-recorder",
+  "version": "1.0.0",
+  "description": "ScreenOpsRecorder Electron 客户端",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.screenops.recorder",
+    "productName": "ScreenOpsRecorder",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
