@@ -6,15 +6,338 @@
   <title>ScreenOpsRecorder</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-      background: #f5f5f5;
-      color: #222;
-      min-height: 100vh;
+      background: #f0f2f5;
+      color: #1a1a1a;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
+
+    /* ── Header ── */
+    .header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header h1 { font-size: 16px; font-weight: 600; letter-spacing: 0.5px; }
+    .header-actions button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .header-actions button:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── Main content ── */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 24px;
+      gap: 24px;
+    }
+
+    /* ── Status indicator ── */
+    .status-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 32px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8e8e93;
+      margin-right: 8px;
+      vertical-align: middle;
+      transition: background 0.3s;
+    }
+    .status-dot.recording {
+      background: #ff3b30;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .status-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #444;
+    }
+    .status-label.recording { color: #ff3b30; }
+
+    /* ── Buttons ── */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 380px;
+    }
+    .btn {
+      flex: 1;
+      padding: 14px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .btn-start {
+      background: #34c759;
+      color: #fff;
+    }
+    .btn-start:hover:not(:disabled) { background: #2daf4e; }
+
+    .btn-stop {
+      background: #ff3b30;
+      color: #fff;
+    }
+    .btn-stop:hover:not(:disabled) { background: #d93025; }
+
+    /* ── Output path ── */
+    .output-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .output-card label {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .output-path {
+      font-size: 13px;
+      color: #333;
+      word-break: break-all;
+      min-height: 20px;
+    }
+    .output-path.empty { color: #bbb; font-style: italic; }
+
+    /* ── Error area ── */
+    .error-card {
+      background: #fff2f0;
+      border: 1px solid #ffccc7;
+      border-radius: 12px;
+      padding: 12px 16px;
+      width: 100%;
+      max-width: 380px;
+      font-size: 13px;
+      color: #d93025;
+      display: none;
+    }
+    .error-card.visible { display: block; }
+
+    /* ── Settings overlay ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    .overlay.visible { display: flex; }
+    .settings-panel {
+      background: #fff;
+      border-radius: 14px;
+      width: 420px;
+      padding: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    .settings-panel h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #1a1a2e;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .field-row {
+      display: flex;
+      gap: 8px;
+    }
+    .field input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input[type="text"]:focus { border-color: #1a1a2e; }
+    .field-row input[type="text"] { flex: 1; }
+    .btn-browse {
+      padding: 9px 14px;
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-browse:hover { background: #2d2d4e; }
+
+    /* Shortcut capture input */
+    .shortcut-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: monospace;
+      outline: none;
+      background: #fafafa;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .shortcut-input:focus {
+      border-color: #1a1a2e;
+      background: #f0f2f5;
+    }
+
+    .settings-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn-cancel {
+      padding: 9px 20px;
+      background: #f0f2f5;
+      color: #444;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 500;
+    }
+    .btn-cancel:hover { background: #e2e4e8; }
+    .btn-save {
+      padding: 9px 20px;
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .btn-save:hover { background: #2d2d4e; }
   </style>
 </head>
 <body>
-  <p>ScreenOpsRecorder 加载中...</p>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>ScreenOpsRecorder</h1>
+    <div class="header-actions">
+      <button id="btn-settings">设置</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="content">
+    <!-- Status card -->
+    <div class="status-card">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-label" id="status-label">空闲</span>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="btn-group">
+      <button class="btn btn-start" id="btn-start">开始录制</button>
+      <button class="btn btn-stop" id="btn-stop" disabled>停止录制</button>
+    </div>
+
+    <!-- Output path card -->
+    <div class="output-card">
+      <label>最后生成的注释图</label>
+      <div class="output-path empty" id="output-path">暂无</div>
+    </div>
+
+    <!-- Error area -->
+    <div class="error-card" id="error-card"></div>
+  </div>
+
+  <!-- Settings overlay -->
+  <div class="overlay" id="settings-overlay">
+    <div class="settings-panel">
+      <h2>设置</h2>
+
+      <div class="field">
+        <label>截图输出目录</label>
+        <div class="field-row">
+          <input type="text" id="cfg-output-dir" placeholder="默认：output/" />
+          <button class="btn-browse" id="btn-browse-dir">浏览</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Python 可执行路径</label>
+        <input type="text" id="cfg-python-path" placeholder="默认：python" />
+      </div>
+
+      <div class="field">
+        <label>开始录制快捷键</label>
+        <input type="text" class="shortcut-input" id="cfg-shortcut-start" placeholder="点击此处按键" readonly />
+      </div>
+
+      <div class="field">
+        <label>停止录制快捷键</label>
+        <input type="text" class="shortcut-input" id="cfg-shortcut-stop" placeholder="点击此处按键" readonly />
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn-cancel" id="btn-settings-cancel">取消</button>
+        <button class="btn-save" id="btn-settings-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
 </body>
 </html>
