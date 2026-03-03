@@ -101,6 +101,7 @@ function startPython() {
       recordingState = 'recording';
       pythonProcess.stdin.write('\n');
       if (mainWindow) mainWindow.webContents.send('recording-started', {});
+      updateTrayMenu();
     }
   });
 
