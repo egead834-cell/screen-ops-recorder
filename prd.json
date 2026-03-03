@@ -60,7 +60,7 @@
         "下次启动时自动读取并应用已保存的配置"
       ],
       "priority": 4,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {

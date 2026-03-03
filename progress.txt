@@ -50,6 +50,16 @@
   - 多段模式退出后生成汇总文件，方便批量传给大模型
 ---
 
+## 2026-03-03 - Electron US-004
+- main.js: loadConfig()/saveConfig() 读写 electron/config.json; IPC handlers: get-config, save-config, select-output-dir (dialog.showOpenDialog)
+- renderer.js: settings overlay 读取/保存配置; btn-browse-dir 调用 selectOutputDir
+- electron/.gitignore: 排除 node_modules/, dist/, config.json
+- Files changed: electron/main.js, electron/.gitignore (new)
+- **Learnings for future iterations:**
+  - dialog.showOpenDialog 返回 {canceled, filePaths}
+  - config.json 应 gitignore，避免用户配置提交到仓库
+---
+
 ## 2026-03-03 - Electron US-003
 - main.js: spawn python main.py via child_process, send '\n' to stdin for start/stop, parse stdout for _annotated.png path, IPC events to renderer
 - Files changed: electron/main.js
