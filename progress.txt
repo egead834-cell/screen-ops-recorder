@@ -50,6 +50,15 @@
   - 多段模式退出后生成汇总文件，方便批量传给大模型
 ---
 
+## 2026-03-03 - Electron US-003
+- main.js: spawn python main.py via child_process, send '\n' to stdin for start/stop, parse stdout for _annotated.png path, IPC events to renderer
+- Files changed: electron/main.js
+- **Learnings for future iterations:**
+  - PYTHONUNBUFFERED=1 环境变量确保 stdout 不缓冲
+  - 监听 stdout.data 等待 "按 Enter 开始录制" 字符串后发送 '\n'
+  - 解析 stdout 中 `_annotated\.png` 路径，IPC 发送给渲染进程
+---
+
 ## 2026-03-03 - Electron US-002
 - 实现主界面 UI：开始/停止按钮、状态指示器（带动画）、输出路径显示、错误提示区、设置入口
 - Files changed: electron/renderer/index.html, electron/renderer/renderer.js (new)

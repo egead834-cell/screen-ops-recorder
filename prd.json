@@ -45,7 +45,7 @@
         "Python 进程的 stderr 错误信息也通过 IPC 传递给渲染进程显示"
       ],
       "priority": 3,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
