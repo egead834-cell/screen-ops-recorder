@@ -50,6 +50,15 @@
   - 多段模式退出后生成汇总文件，方便批量传给大模型
 ---
 
+## 2026-03-03 - Electron US-002
+- 实现主界面 UI：开始/停止按钮、状态指示器（带动画）、输出路径显示、错误提示区、设置入口
+- Files changed: electron/renderer/index.html, electron/renderer/renderer.js (new)
+- **Learnings for future iterations:**
+  - CSS animation pulse 用于录制状态红点闪烁
+  - 按钮 disabled 状态用于防止重复点击
+  - overlay + settings-panel 模式实现弹出设置面板
+---
+
 ## 2026-03-03 - Electron US-001
 - 创建 Electron 项目骨架：electron/package.json, electron/main.js, electron/preload.js, electron/renderer/index.html
 - Files changed: electron/package.json, electron/main.js, electron/preload.js, electron/renderer/index.html

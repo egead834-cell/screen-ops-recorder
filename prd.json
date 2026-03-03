@@ -30,7 +30,7 @@
         "界面风格简洁，使用系统原生字体"
       ],
       "priority": 2,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
