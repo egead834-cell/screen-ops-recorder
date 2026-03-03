@@ -50,6 +50,16 @@
   - 多段模式退出后生成汇总文件，方便批量传给大模型
 ---
 
+## 2026-03-03 - Electron US-005
+- main.js: registerGlobalShortcuts() 用 globalShortcut.register 注册 Ctrl+Shift+R/S；will-quit 事件中 unregisterAll()
+- renderer.js: setupShortcutCapture() 监听 keydown 捕获组合键字符串到输入框
+- 修复：快捷键触发 startPython() 时不重复发送 recording-started，由 Python stdout 监听统一发送
+- Files changed: electron/main.js
+- **Learnings for future iterations:**
+  - globalShortcut.unregisterAll() 在 will-quit 而非 window-all-closed 中调用，确保正确清理
+  - 快捷键字符串格式：Ctrl+Shift+R（Electron 期望的格式）
+---
+
 ## 2026-03-03 - Electron US-004
 - main.js: loadConfig()/saveConfig() 读写 electron/config.json; IPC handlers: get-config, save-config, select-output-dir (dialog.showOpenDialog)
 - renderer.js: settings overlay 读取/保存配置; btn-browse-dir 调用 selectOutputDir

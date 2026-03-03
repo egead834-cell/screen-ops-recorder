@@ -75,7 +75,7 @@
         "应用退出时注销所有快捷键"
       ],
       "priority": 5,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
